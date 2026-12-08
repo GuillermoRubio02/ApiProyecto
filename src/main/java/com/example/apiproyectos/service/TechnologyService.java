@@ -6,4 +6,8 @@ public interface TechnologyService {
 
     public Technology getTechnologyById(Integer id);
 
+    public Technology createTechnology(Technology technology);
+
+    boolean deleteTechnology(Integer id);
+
 }

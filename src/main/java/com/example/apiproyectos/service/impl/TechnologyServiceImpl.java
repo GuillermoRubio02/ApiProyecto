@@ -19,4 +19,22 @@ public class TechnologyServiceImpl implements TechnologyService {
         return technologyRepository.findById(id).orElse(null);
     }
 
+    @Override
+    public Technology createTechnology(Technology technology) {
+        return technologyRepository.save(technology);
+    }
+
+
+    @Override
+    public boolean deleteTechnology(Integer id) {
+
+    if (!technologyRepository.existsById(id)) {
+        return false;
+    }
+
+    technologyRepository.deleteById(id);
+    return true;
+}
+
+
 }
