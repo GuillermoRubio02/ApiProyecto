@@ -22,5 +22,8 @@ public interface ProjectService {
 
     public List<Project> getProjectsByStatus(Integer statusId);
 
+    public Project addDeveloperToProject(Integer projectId, Integer devId);
+
+
 
 }

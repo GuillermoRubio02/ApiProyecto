@@ -1,3 +1,4 @@
+
 package com.example.apiproyectos.service.impl;
 
 import java.util.List;
@@ -192,20 +193,47 @@ public class ProjectServiceImpl implements ProjectService {
         projectRepository.delete(project);
     }
 
-
+    // Buscar proyectos por estado
     @Override
     @Transactional(readOnly = true)
     public List<Project> getProjectsByStatus(Integer statusId) {
 
-    // Comprobamos que el estado existe
+        // Comprobamos que el estado existe
         if (!statusRepository.existsById(statusId)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Estado no encontrado");
+        }
+
+        // Buscamos los proyectos asociados a ese estado
+        return projectRepository.findByStatus_Id(statusId);
     }
 
-    // Buscamos los proyectos asociados a ese estado
-        return projectRepository.findByStatus_Id(statusId);
-}
+    // Asociar un desarrollador a un proyecto
+    @Override
+    @Transactional
+    public Project addDeveloperToProject(Integer projectId, Integer devId) {
 
+        // Buscamos el proyecto
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Proyecto no encontrado"));
+
+        // Buscamos el desarrollador
+        Developer developer = developerRepository.findById(devId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Desarrollador no encontrado"));
+
+        // Comprobamos si ya está asociado
+        boolean exists = project.getDevelopers().stream()
+                .anyMatch(d -> d.getId().equals(devId));
+
+        // Lo añadimos solamente si no estaba asociado
+        if (!exists) {
+            project.getDevelopers().add(developer);
+        }
+
+        // Guardamos la relación en MySQL
+        return projectRepository.save(project);
+    }
 
 }
