@@ -139,7 +139,7 @@ public class ProjectController {
 
     @GetMapping("/status/{statusId}")
     public ResponseEntity<List<ProjectDto>> getProjectsByStatus(
-        @PathVariable Integer statusId) {
+            @PathVariable Integer statusId) {
 
     // Buscamos los proyectos que tienen ese estado
         List<ProjectDto> projects = projectService.getProjectsByStatus(statusId)
@@ -149,6 +149,19 @@ public class ProjectController {
 
     // Devolvemos los proyectos encontrados
         return ResponseEntity.ok(projects);
+    }
+
+    @PostMapping("/{projectId}/developers/{devId}")
+    public ResponseEntity<ProjectDto> addDeveloperToProject(
+            @PathVariable Integer projectId,
+            @PathVariable Integer devId) {
+
+    // Asociamos el desarrollador al proyecto
+        Project project = projectService.addDeveloperToProject(
+                projectId, devId);
+
+    // Devolvemos el proyecto con el desarrollador asociado
+        return ResponseEntity.ok(converter.convertToDto(project));
     }
 
 
