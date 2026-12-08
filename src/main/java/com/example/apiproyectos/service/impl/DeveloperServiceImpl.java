@@ -19,4 +19,23 @@ public class DeveloperServiceImpl implements DeveloperService {
         return developerRepository.findById(id).orElse(null);
     }
 
+
+    @Override
+    public Developer createDeveloper(Developer developer) {
+        return developerRepository.save(developer);
+    }
+
+
+    @Override
+    public boolean deleteDeveloper(Integer id) {
+
+    if (!developerRepository.existsById(id)) {
+        return false;
+    }
+
+    developerRepository.deleteById(id);
+    return true;
+}
+
+
 }
