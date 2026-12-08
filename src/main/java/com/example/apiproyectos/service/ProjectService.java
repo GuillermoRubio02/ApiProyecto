@@ -20,4 +20,7 @@ public interface ProjectService {
 
     public void deleteProject(Integer id);
 
+    public List<Project> getProjectsByStatus(Integer statusId);
+
+
 }

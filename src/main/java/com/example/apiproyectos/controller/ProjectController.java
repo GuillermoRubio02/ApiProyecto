@@ -134,6 +134,22 @@ public class ProjectController {
 
     // Devolvemos 204 si se ha eliminado correctamente
         return ResponseEntity.noContent().build();
-}
+    }
+
+
+    @GetMapping("/status/{statusId}")
+    public ResponseEntity<List<ProjectDto>> getProjectsByStatus(
+        @PathVariable Integer statusId) {
+
+    // Buscamos los proyectos que tienen ese estado
+        List<ProjectDto> projects = projectService.getProjectsByStatus(statusId)
+                .stream()
+                .map(converter::convertToDto)
+                .collect(Collectors.toList());
+
+    // Devolvemos los proyectos encontrados
+        return ResponseEntity.ok(projects);
+    }
+
 
 }

@@ -1,4 +1,3 @@
-
 package com.example.apiproyectos.service.impl;
 
 import java.util.List;
@@ -192,5 +191,21 @@ public class ProjectServiceImpl implements ProjectService {
         // Eliminamos el proyecto de MySQL
         projectRepository.delete(project);
     }
+
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Project> getProjectsByStatus(Integer statusId) {
+
+    // Comprobamos que el estado existe
+        if (!statusRepository.existsById(statusId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Estado no encontrado");
+    }
+
+    // Buscamos los proyectos asociados a ese estado
+        return projectRepository.findByStatus_Id(statusId);
+}
+
 
 }
