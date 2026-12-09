@@ -1,6 +1,9 @@
 package com.example.apiproyectos.service;
 
+import java.util.List;
+
 import com.example.apiproyectos.persistance.model.Developer;
+import com.example.apiproyectos.controller.dto.DeveloperRankingDto;
 
 public interface DeveloperService {
 
@@ -10,5 +13,6 @@ public interface DeveloperService {
 
     boolean deleteDeveloper(Integer id);
 
+    List<DeveloperRankingDto> getDevelopersRanking();
 
 }

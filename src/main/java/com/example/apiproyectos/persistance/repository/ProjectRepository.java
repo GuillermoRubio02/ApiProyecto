@@ -19,5 +19,7 @@ public interface ProjectRepository extends JpaRepository<Project, Integer> {
     @EntityGraph(attributePaths = {"status", "technologies", "developers"})
     List<Project> findByStatus_Id(Integer statusId);
 
+    long countByDevelopers_Id(Integer developerId);
+
 
 }

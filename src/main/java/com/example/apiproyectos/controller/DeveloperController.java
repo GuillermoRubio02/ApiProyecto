@@ -1,9 +1,12 @@
 package com.example.apiproyectos.controller;
 
+import java.util.List;
+
 import com.example.apiproyectos.controller.converter.DeveloperConverter;
 import com.example.apiproyectos.controller.dto.DeveloperDto;
 import com.example.apiproyectos.persistance.model.Developer;
 import com.example.apiproyectos.service.DeveloperService;
+import com.example.apiproyectos.controller.dto.DeveloperRankingDto;
 
 import lombok.AllArgsConstructor;
 
@@ -53,5 +56,17 @@ public class DeveloperController {
         return ResponseEntity.status(HttpStatus.CONFLICT).build();
     }
     }
+
+
+    @GetMapping("/ranking")
+    public ResponseEntity<List<DeveloperRankingDto>> getDevelopersRanking() {
+
+    // Obtenemos los desarrolladores ordenados por número de proyectos
+        List<DeveloperRankingDto> ranking = developerService.getDevelopersRanking();
+
+    // Devolvemos el ranking
+        return ResponseEntity.ok(ranking);
+}
+
 
 }
